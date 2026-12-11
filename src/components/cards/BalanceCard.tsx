@@ -1,5 +1,6 @@
 
-import { Text, View } from "react-native";
+import { Image, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import Svg, {
   Circle,
   Defs,
@@ -10,75 +11,177 @@ import Svg, {
 
 export default function BalanceCard() {
   return (
-    <View className="relative mt-2 h-[220px] overflow-hidden rounded-[28px] bg-[#242321] p-6">
+    <View
+      className="relative w-full overflow-hidden rounded-[25px] bg-[#242321]"
+      style={{
+        aspectRatio: 3.15,
+        minHeight: 116,
+      }}
+    >
+      {/* City Texture */}
+      <Image
+        source={require("../../../assets/City.png")}
+        resizeMode="cover"
+        style={{
+          position: "absolute",
+          width: "100%",
+          height: "100%",
+          opacity: 0.20,
+        }}
+      />
 
-      {/* Background chart */}
-      <View className="absolute bottom-0 right-0 h-[125px] w-[85%]">
+      {/* Dark Overlay */}
+      <View
+        pointerEvents="none"
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: "rgba(25,23,22,0.68)",
+        }}
+      />
+
+      {/* Chart - RIGHT SIDE ONLY */}
+      <View
+        pointerEvents="none"
+        style={{
+          position: "absolute",
+          right: 0,
+          bottom: 0,
+          width: "46%",
+          height: "70%",
+          zIndex: 1,
+        }}
+      >
         <Svg
           width="100%"
           height="100%"
-          viewBox="0 0 320 125"
+          viewBox="0 0 170 100"
           preserveAspectRatio="none"
         >
           <Defs>
-            <LinearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
-              <Stop offset="0" stopColor="#E83E70" stopOpacity="0.55" />
-              <Stop offset="1" stopColor="#E83E70" stopOpacity="0" />
+            <LinearGradient
+              id="balanceArea"
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="1"
+            >
+              <Stop
+                offset="0"
+                stopColor="#EC477C"
+                stopOpacity="0.68"
+              />
+              <Stop
+                offset="1"
+                stopColor="#EC477C"
+                stopOpacity="0.02"
+              />
             </LinearGradient>
           </Defs>
 
           <Path
-            d="M0 115 C30 110 45 88 75 85 S115 50 145 65 S180 105 205 75 S240 30 260 38 S290 15 320 5 L320 125 L0 125 Z"
-            fill="url(#chartFill)"
+            d="
+              M0 90
+              C20 85 25 65 45 68
+              S65 38 85 43
+              S110 70 125 48
+              S145 15 170 0
+              L170 100 L0 100 Z
+            "
+            fill="url(#balanceArea)"
           />
 
           <Path
-            d="M0 115 C30 110 45 88 75 85 S115 50 145 65 S180 105 205 75 S240 30 260 38 S290 15 320 5"
-            stroke="#E83E70"
+            d="
+              M0 90
+              C20 85 25 65 45 68
+              S65 38 85 43
+              S110 70 125 48
+              S145 15 170 0
+            "
+            stroke="#EC477C"
             strokeWidth="3"
             fill="none"
             strokeLinecap="round"
           />
 
-          <Circle cx="75" cy="85" r="4" fill="#F05A87" />
-          <Circle cx="145" cy="65" r="4" fill="#F05A87" />
-          <Circle cx="205" cy="75" r="4" fill="#F05A87" />
-          <Circle cx="260" cy="38" r="4" fill="#F05A87" />
-          <Circle cx="320" cy="5" r="5" fill="#FF85A8" />
+          <Circle cx="45" cy="68" r="3.5" fill="#F36B95" />
+          <Circle cx="85" cy="43" r="3.5" fill="#F36B95" />
+          <Circle cx="125" cy="48" r="3.5" fill="#F36B95" />
+          <Circle cx="170" cy="0" r="5" fill="#FF85A8" />
         </Svg>
       </View>
 
-      {/* Card Header */}
-      <View className="z-10 flex-row items-center justify-between">
+      {/* Header */}
+      <View
+        className="z-10 flex-row items-center justify-between px-4 pt-3"
+      >
         <View className="flex-row items-center gap-2">
-          <Text className="text-2xl">▣</Text>
-          <Text className="text-base font-medium text-[#F4E9DE]">
+          <Ionicons
+            name="wallet"
+            size={25}
+            color="#F4E9DE"
+          />
+
+          <Text className="text-[13px] font-semibold text-[#F4E9DE]">
             Available Balance
           </Text>
-          <Text className="text-lg text-[#F4E9DE]">◇</Text>
+
+          <Ionicons
+            name="eye-outline"
+            size={19}
+            color="#F4E9DE"
+          />
         </View>
 
-        <View className="rounded-full bg-white/15 px-3 py-2">
-          <Text className="text-xs font-medium text-[#F4E9DE]">
-            ▦ Dec 2026
+        <View className="flex-row items-center gap-1.5 rounded-full bg-white/15 px-3 py-2">
+          <Ionicons
+            name="calendar-outline"
+            size={16}
+            color="#F4E9DE"
+          />
+
+          <Text className="text-[11px] font-semibold text-[#F4E9DE]">
+            Dec 2026
           </Text>
         </View>
       </View>
 
-      {/* Balance */}
-      <Text className="z-10 mt-3 text-[42px] font-extrabold tracking-tight text-[#F4E9DE]">
-        $ 2,450.00
-      </Text>
-
-      {/* Growth */}
-      <View className="z-10 mt-1 flex-row items-center gap-3">
-        <Text className="text-lg font-bold text-[#83B67C]">
-          ▲ +12%
+      {/* Balance Amount - LEFT SIDE */}
+      <View
+        className="absolute left-4 top-[35%] z-10"
+        style={{ width: "58%" }}
+      >
+        <Text
+          className="text-[39px] font-extrabold tracking-tight text-[#F4E9DE]"
+          numberOfLines={1}
+          adjustsFontSizeToFit
+        >
+          $ 2,450.00
         </Text>
 
-        <Text className="text-sm text-[#C6BCB3]">
-          vs last month
-        </Text>
+        {/* Monthly Change */}
+        <View className="mt-1 flex-row items-center gap-2">
+          <Ionicons
+            name="trending-up"
+            size={18}
+            color="#82B47B"
+          />
+
+          <Text className="text-[14px] font-bold text-[#82B47B]">
+            +12%
+          </Text>
+
+          <Text
+            className="text-[13px] text-[#D0C4BA]"
+            numberOfLines={1}
+          >
+            vs last month
+          </Text>
+        </View>
       </View>
     </View>
   );

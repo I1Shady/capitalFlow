@@ -21,48 +21,68 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-[#F2E8DD]">
-      <View className="flex-1 items-center">
+      <View
+        className="relative flex-1 self-center"
+        style={{
+          width: "100%",
+          maxWidth: 430,
+        }}
+      >
+        {/* Decorative Background */}
+        <View
+          pointerEvents="none"
+          className="absolute -left-20 top-[500px] h-48 w-48 rounded-full bg-[#E83E70]/10"
+        />
 
-        <View className="relative w-full max-w-[430px] flex-1 overflow-hidden">
+        <View
+          pointerEvents="none"
+          className="absolute -right-24 top-[1150px] h-64 w-64 rounded-full bg-[#E83E70]/10"
+        />
 
-          {/* Decorative background */}
-          <View className="absolute -left-20 top-[500px] h-48 w-48 rounded-full bg-[#E83E70]/10" />
+        {/* Dashboard Content */}
 
-          <ScrollView
-            className="flex-1"
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={{
-              paddingHorizontal: 20,
-              paddingTop: 8,
-              paddingBottom: 125,
-            }}
-          >
-            <HomeHeader />
+<ScrollView
+  className="flex-1"
+  showsVerticalScrollIndicator={false}
+  contentContainerStyle={{
+    paddingHorizontal: 20,
+    paddingTop: 8,
+    paddingBottom: 155,
+  }}
+>
+  <HomeHeader />
 
-            <HeroSection username="Younes" />
+  <HeroSection username="Younes" />
 
-            <BalanceCard />
+<View
+  style={{
+    marginTop: -22,
+    zIndex: 5,
+    //elevation: 5,
+  }}
+>
+  <BalanceCard />
+</View>
 
-            <MonthlySummary />
+  <MonthlySummary />
 
-            <MonthlyBudget />
+  <MonthlyBudget />
 
-            <NextPayday />
+  <NextPayday />
 
-            <QuickActions
-              onActionPress={(action: string) => {
-                console.log("Selected:", action);
-              }}
-            />
+  <QuickActions
+    onActionPress={(action: string) => {
+      console.log("Selected:", action);
+    }}
+  />
+</ScrollView>
 
-          </ScrollView>
 
-          <BottomNavigation
-            activeTab={activeTab}
-            onTabChange={setActiveTab}
-          />
-
-        </View>
+        {/* Fixed Bottom Navigation */}
+        <BottomNavigation
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+        />
       </View>
     </SafeAreaView>
   );

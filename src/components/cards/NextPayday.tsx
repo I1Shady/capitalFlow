@@ -1,75 +1,73 @@
 
-import { Text, View } from "react-native";
+import { Image, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 
 type NextPaydayProps = {
-  amount?: number;
   daysLeft?: number;
   paydayDate?: string;
+  onViewPlan?: () => void;
 };
 
 export default function NextPayday({
-  amount = 1800,
-  daysLeft = 12,
-  paydayDate = "December 21, 2026",
+  daysLeft,
+  paydayDate,
+  onViewPlan,
 }: NextPaydayProps) {
   return (
-    <View className="mt-4 overflow-hidden rounded-[28px] bg-[#E8B8B8] p-5">
+    <View className="relative mt-4 min-h-[112px] flex-row items-center overflow-hidden rounded-[26px] bg-[#242321] px-4 py-4">
+      {/* City background */}
+      <Image
+        source={require("../../../assets/City.png")}
+        resizeMode="cover"
+        style={{
+          position: "absolute",
+          width: "100%",
+          height: "100%",
+          top: 0,
+          left: 0,
+          opacity: 0.72,
+        }}
+      />
 
-      {/* Header */}
-      <View className="flex-row items-center justify-between">
-        <View>
-          <Text className="text-lg font-extrabold text-[#242321]">
-            Next Payday
-          </Text>
-          <Text className="mt-1 text-xs text-[#6F5555]">
-            Your next income is coming
-          </Text>
-        </View>
+      {/* Dark overlay */}
+      <View
+        pointerEvents="none"
+        style={{
+          position: "absolute",
+          inset: 0,
+          backgroundColor: "rgba(25, 22, 23, 0.55)",
+        }}
+      />
 
-        <View className="h-11 w-11 items-center justify-center rounded-full bg-[#F8EEE5]">
-          <Text className="text-xl">◷</Text>
-        </View>
+      {/* Calendar */}
+      <View className="z-10 mr-4 h-14 w-14 items-center justify-center rounded-xl bg-[#E83E70]/20">
+        <Ionicons name="calendar" size={38} color="#E83E70" />
       </View>
 
-      {/* Amount */}
-      <View className="mt-6 flex-row items-center justify-between">
-        <View>
-          <Text className="text-xs font-medium text-[#6F5555]">
-            Expected Payment
-          </Text>
+      {/* Information */}
+      <View className="z-10 flex-1">
+        <Text className="text-sm font-semibold text-[#D8C9BE]">
+          Next Payday
+        </Text>
 
-          <Text className="mt-1 text-4xl font-black text-[#242321]">
-            ${amount.toLocaleString("en-US")}
-          </Text>
-        </View>
+        <Text className="mt-1 text-[23px] font-extrabold text-[#F4E9DE]">
+          {daysLeft == null ? "Not set yet" : `in ${daysLeft} days`}
+        </Text>
 
-        <View className="items-center rounded-2xl bg-[#242321] px-4 py-3">
-          <Text className="text-3xl font-black text-[#F8EEE5]">
-            {daysLeft}
-          </Text>
-          <Text className="text-[10px] font-semibold text-[#E8B8B8]">
-            DAYS LEFT
-          </Text>
-        </View>
-      </View>
-
-      {/* Divider */}
-      <View className="my-5 h-px bg-[#B98D8D]" />
-
-      {/* Date */}
-      <View className="flex-row items-center justify-between">
-        <View className="flex-row items-center gap-2">
-          <Text className="text-lg">▦</Text>
-          <Text className="text-sm font-semibold text-[#4D3939]">
-            Payment Date
-          </Text>
-        </View>
-
-        <Text className="text-sm font-bold text-[#242321]">
-          {paydayDate}
+        <Text className="mt-1 text-sm text-[#D8C9BE]">
+          {paydayDate ?? "Add your next payday"}
         </Text>
       </View>
 
+      {/* Action */}
+      <View className="z-10">
+        <Text
+          onPress={onViewPlan}
+          className="rounded-full bg-[#E83E70] px-4 py-3 text-[13px] font-bold text-[#211D1B]"
+        >
+          View Plan →
+        </Text>
+      </View>
     </View>
   );
 }

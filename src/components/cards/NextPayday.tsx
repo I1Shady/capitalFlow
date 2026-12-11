@@ -1,21 +1,34 @@
 
-import { Image, Text, View } from "react-native";
+import {
+  Image,
+  Pressable,
+  Text,
+  View,
+} from "react-native";
+
 import { Ionicons } from "@expo/vector-icons";
 
 type NextPaydayProps = {
   daysLeft?: number;
   paydayDate?: string;
   onViewPlan?: () => void;
+  scale?: number;
 };
 
 export default function NextPayday({
   daysLeft,
   paydayDate,
   onViewPlan,
+  scale = 1,
 }: NextPaydayProps) {
   return (
-    <View className="relative mt-4 min-h-[112px] flex-row items-center overflow-hidden rounded-[26px] bg-[#242321] px-4 py-4">
-      {/* City background */}
+    <View
+      className="relative flex-row items-center overflow-hidden rounded-[22px] bg-[#242321] px-3"
+      style={{
+        height: 76 * scale,
+      }}
+    >
+      {/* City */}
       <Image
         source={require("../../../assets/City.png")}
         resizeMode="cover"
@@ -29,45 +42,79 @@ export default function NextPayday({
         }}
       />
 
-      {/* Dark overlay */}
+      {/* Dark Overlay */}
       <View
         pointerEvents="none"
         style={{
           position: "absolute",
-          inset: 0,
-          backgroundColor: "rgba(25, 22, 23, 0.55)",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: "rgba(25,22,23,0.55)",
         }}
       />
 
       {/* Calendar */}
-      <View className="z-10 mr-4 h-14 w-14 items-center justify-center rounded-xl bg-[#E83E70]/20">
-        <Ionicons name="calendar" size={38} color="#E83E70" />
+      <View
+        className="mr-3 items-center justify-center rounded-xl"
+        style={{
+          width: 45 * scale,
+          height: 45 * scale,
+          backgroundColor: "#E83D7033",
+        }}
+      >
+        <Ionicons
+          name="calendar"
+          size={30 * scale}
+          color="#E83D70"
+        />
       </View>
 
       {/* Information */}
-      <View className="z-10 flex-1">
-        <Text className="text-sm font-semibold text-[#D8C9BE]">
+      <View className="flex-1">
+        <Text
+          style={{ fontSize: 12 * scale }}
+          className="font-semibold text-[#D8C9BE]"
+        >
           Next Payday
         </Text>
 
-        <Text className="mt-1 text-[23px] font-extrabold text-[#F4E9DE]">
-          {daysLeft == null ? "Not set yet" : `in ${daysLeft} days`}
+        <Text
+          style={{ fontSize: 19 * scale }}
+          className="mt-0.5 font-extrabold text-[#F4E9DE]"
+          numberOfLines={1}
+          adjustsFontSizeToFit
+        >
+          {daysLeft == null
+            ? "Not set yet"
+            : daysLeft === 0
+              ? "Today!"
+              : `in ${daysLeft} days`}
         </Text>
 
-        <Text className="mt-1 text-sm text-[#D8C9BE]">
+        <Text
+          style={{ fontSize: 10 * scale }}
+          className="text-[#D8C9BE]"
+          numberOfLines={1}
+        >
           {paydayDate ?? "Add your next payday"}
         </Text>
       </View>
 
-      {/* Action */}
-      <View className="z-10">
+      {/* View Plan */}
+      <Pressable
+        onPress={onViewPlan}
+        disabled={!onViewPlan}
+        className="ml-1 rounded-full bg-[#E83D70] px-3 py-2"
+      >
         <Text
-          onPress={onViewPlan}
-          className="rounded-full bg-[#E83E70] px-4 py-3 text-[13px] font-bold text-[#211D1B]"
+          style={{ fontSize: 10 * scale }}
+          className="font-bold text-[#211D1B]"
         >
           View Plan →
         </Text>
-      </View>
+      </Pressable>
     </View>
   );
 }

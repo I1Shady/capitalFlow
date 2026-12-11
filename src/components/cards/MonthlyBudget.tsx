@@ -1,46 +1,99 @@
+
 import { Image, Text, View } from "react-native";
+import { COLORS } from "../../constants/theme";
 
-export default function MonthlyBudget() {
+type Props = {
+  scale?: number;
+};
+
+export default function MonthlyBudget({ scale = 1 }: Props) {
+  const usedPercent = 22;
+
   return (
-    <View className="relative mt-4 min-h-[175px] overflow-hidden rounded-[28px] border border-white/60 bg-[#F8EEE5] p-5">
-
-      <View className="max-w-[72%]">
-        <Text className="text-[19px] font-extrabold text-[#242321]">
+    <View
+      className="relative overflow-hidden rounded-[22px] border border-white/60"
+      style={{
+        height: 105 * scale,
+        backgroundColor: COLORS.background,
+        paddingHorizontal: 14 * scale,
+        paddingTop: 8 * scale,
+      }}
+    >
+      <View
+        style={{
+          width: "76%",
+          zIndex: 2,
+        }}
+      >
+        <Text
+          style={{
+            fontSize: 15 * scale,
+            color: COLORS.text,
+          }}
+          className="font-extrabold"
+        >
           Monthly Budget
         </Text>
 
-        <View className="mt-3 flex-row items-baseline gap-2">
-          <Text className="text-[39px] font-black text-[#242321]">
-            — —
+        <View className="mt-0 flex-row items-baseline gap-2">
+          <Text
+            style={{
+              fontSize: 32 * scale,
+              color: COLORS.text,
+            }}
+            className="font-black tracking-[-1px]"
+          >
+            {usedPercent}%
           </Text>
 
-          <Text className="text-lg font-semibold text-[#827A74]">
+          <Text
+            style={{
+              fontSize: 14 * scale,
+              color: COLORS.textMuted,
+            }}
+            className="font-semibold"
+          >
             Used
           </Text>
         </View>
 
         {/* Progress */}
-        <View className="mt-1 h-3 overflow-hidden rounded-full bg-[#D9CEC4]">
-          <View className="h-full w-0 rounded-full bg-[#E83E70]" />
+        <View
+          className="mt-0.5 w-full overflow-hidden rounded-full bg-[#D9CEC4]"
+          style={{ height: 9 * scale }}
+        >
+          <View
+            className="h-full rounded-full bg-[#E83D70]"
+            style={{
+              width: `${usedPercent}%`,
+            }}
+          />
         </View>
 
-        <Text className="mt-3 text-[13px] font-medium text-[#242321]">
-          Set a budget to track your spending
+        {/* Remaining */}
+        <Text
+          style={{ fontSize: 10 * scale }}
+          className="mt-1.5 font-medium text-[#242321]"
+          numberOfLines={1}
+          adjustsFontSizeToFit
+        >
+          $ 2,450.00 remaining / $ 3,000.00
         </Text>
       </View>
 
-      {/* Budget Note */}
+      {/* Note */}
       <Image
-  source={require("../../../assets/Note.png")}
-  resizeMode="contain"
-  style={{
-    position: "absolute",
-    width: 145,
-    height: 165,
-    right: 0,
-    bottom: 0,
-    transform: [{ rotate: "3deg" }],
-  }}/>
+        source={require("../../../assets/Note.png")}
+        resizeMode="contain"
+        style={{
+          position: "absolute",
+          width: 105 * scale,
+          height: 110 * scale,
+          right: -2,
+          bottom: -3,
+          zIndex: 1,
+        }}
+      />
     </View>
   );
 }

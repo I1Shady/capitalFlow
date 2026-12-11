@@ -10,13 +10,33 @@ import Svg, {
 
 type HeroSectionProps = {
   username?: string;
+  scale?: number;
 };
 
 export default function HeroSection({
   username = "Younes",
+  scale = 1,
 }: HeroSectionProps) {
   return (
-    <View className="relative mt-1 h-[215px] overflow-hidden">
+    <View
+      className="relative overflow-hidden"
+      style={{
+        height: 215 * scale,
+      }}
+    >
+      {/* Page Background Texture - Hero Only */}
+      <Image
+        source={require("../../../assets/Background.png")}
+        resizeMode="cover"
+        style={{
+          position: "absolute",
+          width: "100%",
+          height: "100%",
+          left: 0,
+          top: 0,
+          opacity: 0.85,
+        }}
+      />
 
       {/* City Background */}
       <Image
@@ -25,10 +45,10 @@ export default function HeroSection({
         style={{
           position: "absolute",
           width: "95%",
-          height: 230,
+          height: 230 * scale,
           right: -25,
           top: -5,
-          zIndex: 0,
+          zIndex: 1,
         }}
       />
 
@@ -38,27 +58,27 @@ export default function HeroSection({
         resizeMode="contain"
         style={{
           position: "absolute",
-          width: 285,
-          height: 270,
-          right: -48,
-          top: 8,
+          width: 285 * scale,
+          height: 270 * scale,
+          right: -48 * scale,
+          top: 8 * scale,
           transform: [{ scale: 1.12 }],
-          zIndex: 1,
+          zIndex: 2,
         }}
       />
 
-      {/* Blend Images Into Background */}
+      {/* Blend Background Into Tyler */}
       <Svg
         pointerEvents="none"
         width="100%"
-        height="230"
+        height="100%"
         viewBox="0 0 400 230"
         preserveAspectRatio="none"
         style={{
           position: "absolute",
           left: 0,
-          top: -5,
-          zIndex: 2,
+          top: 0,
+          zIndex: 3,
         }}
       >
         <Defs>
@@ -71,45 +91,37 @@ export default function HeroSection({
           >
             <Stop
               offset="0%"
-              stopColor="#F2E8DD"
-              stopOpacity="1"
+              stopColor="#F3E9DF"
+              stopOpacity="0.30"
             />
 
             <Stop
-              offset="25%"
-              stopColor="#F2E8DD"
-              stopOpacity="1"
+              offset="30%"
+              stopColor="#F3E9DF"
+              stopOpacity="0.25"
             />
 
             <Stop
-              offset="45%"
-              stopColor="#F2E8DD"
-              stopOpacity="0.88"
+              offset="50%"
+              stopColor="#F3E9DF"
+              stopOpacity="0.15"
             />
 
             <Stop
-              offset="60%"
-              stopColor="#F2E8DD"
-              stopOpacity="0.55"
-            />
-
-            <Stop
-              offset="75%"
-              stopColor="#F2E8DD"
-              stopOpacity="0.2"
+              offset="70%"
+              stopColor="#F3E9DF"
+              stopOpacity="0.04"
             />
 
             <Stop
               offset="90%"
-              stopColor="#F2E8DD"
+              stopColor="#F3E9DF"
               stopOpacity="0"
             />
           </LinearGradient>
         </Defs>
 
         <Rect
-          x="0"
-          y="0"
           width="400"
           height="230"
           fill="url(#heroBackgroundFade)"
@@ -121,32 +133,40 @@ export default function HeroSection({
         style={{
           position: "absolute",
           left: 0,
-          top: 13,
-          zIndex: 3,
+          top: 13 * scale,
+          zIndex: 4,
         }}
       >
         <View className="flex-row items-baseline">
-          <Text className="text-[30px] font-black italic tracking-[-1.5px] text-[#242321]">
+          <Text
+            style={{ fontSize: 30 * scale }}
+            className="font-black italic tracking-[-1.5px] text-[#242321]"
+          >
             Capital
           </Text>
 
-          <Text className="text-[30px] font-black italic tracking-[-1.5px] text-[#E83E70]">
+          <Text
+            style={{ fontSize: 30 * scale }}
+            className="font-black italic tracking-[-1.5px] text-[#E83E70]"
+          >
             Flow.
           </Text>
         </View>
 
-        {/* Pink Underline */}
         <Image
-  source={require("../../../assets/Line.png")}
-  resizeMode="stretch"
-  style={{
-    width: 180,
-    height: 15,
-    marginTop: 3,
-  }}
-/>
+          source={require("../../../assets/Line.png")}
+          resizeMode="stretch"
+          style={{
+            width: 180 * scale,
+            height: 15 * scale,
+            marginTop: 3,
+          }}
+        />
 
-        <Text className="mt-2 text-[9px] font-bold tracking-[3px] text-[#242321]">
+        <Text
+          style={{ fontSize: 9 * scale }}
+          className="mt-2 font-bold tracking-[3px] text-[#242321]"
+        >
           PLAN · TRACK · GROW
         </Text>
       </View>
@@ -156,35 +176,44 @@ export default function HeroSection({
         style={{
           position: "absolute",
           left: 0,
-          bottom: 10,
-          zIndex: 3,
+          bottom: 10 * scale,
+          zIndex: 4,
         }}
       >
-        <Text className="text-[20px] font-bold text-[#242321]">
+        <Text
+          style={{ fontSize: 20 * scale }}
+          className="font-bold text-[#242321]"
+        >
           Good evening,
         </Text>
 
-        <Text className="text-[39px] font-black tracking-[-1.5px] text-[#242321]">
+        <Text
+          style={{ fontSize: 39 * scale }}
+          className="font-black tracking-[-1.5px] text-[#242321]"
+        >
           {username}.
         </Text>
 
-        {/* Name Underline */}
         <Image
-  source={require("../../../assets/Line.png")}
-  resizeMode="stretch"
-  style={{
-    width: 165,
-    height: 9,
-    marginTop: 3,
-  }}
-/>
+          source={require("../../../assets/Line.png")}
+          resizeMode="stretch"
+          style={{
+            width: 165 * scale,
+            height: 9 * scale,
+            marginTop: 3,
+          }}
+        />
 
-        {/* Quote */}
-        <Text className="mt-4 text-[13px] italic leading-[19px] text-[#625B55]">
+        <Text
+          style={{
+            fontSize: 13 * scale,
+            lineHeight: 19 * scale,
+          }}
+          className="mt-4 italic text-[#625B55]"
+        >
           "Control your money,{"\n"}or it controls you."
         </Text>
       </View>
-
     </View>
   );
 }
